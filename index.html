@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ксю, что ты опять имела в виду? — MeowGPT</title>
+<title>Ксю, что ты опять имела в виду? — MeowGPT 2.0</title>
 <meta name="theme-color" content="#FFF6EC">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23D9CCFF'/><circle cx='11' cy='15' r='2' fill='%233B2A5C'/><circle cx='21' cy='15' r='2' fill='%233B2A5C'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -136,6 +136,40 @@ footer p+p{margin-top:4px}
 @keyframes up{to{transform:translateY(-110vh)}}
 @media(max-width:600px){.d:nth-of-type(n+7){display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.chs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+.chs button{display:flex;align-items:center;gap:7px;padding:9px 16px;border-radius:99px;background:#ffffffb3;box-shadow:0 4px 0 #0000001a;font:800 14px var(--ui);transition:transform .25s cubic-bezier(.3,1.5,.5,1),background .3s}
+.chs button em{font-style:normal;font-size:19px;line-height:1}
+.chs button:hover:not(:disabled){transform:translateY(-3px) rotate(-1.5deg)}
+.chs button.on{background:linear-gradient(180deg,#D3C5FF,#B9A5F0);box-shadow:0 4px 0 #9a83dd}
+#cdesc{min-height:28px;margin-top:10px;font:700 24px/1.1 var(--hand);color:#6B52C0}
+.cb{position:absolute;right:max(2%,calc(50% - 250px));top:30%;z-index:2;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--paper);box-shadow:var(--sh);font-size:29px;pointer-events:none;animation:cbf 3.4s ease-in-out infinite alternate}
+@keyframes cbf{to{transform:translateY(-8px) rotate(7deg)}}
+#rx{display:grid;gap:8px;margin-top:14px}
+#rx[hidden]{display:none}
+#rx p{padding:9px 16px;border-radius:20px;background:#F4EDFF;font:700 23px/1.12 var(--hand);color:#6B52C0}
+.in #rx p{animation:rise .7s .35s cubic-bezier(.3,1.3,.5,1) both}
+.m.cute{--a:#FFE0EC;--c:#FF9BC2}.m.cute span::before{content:"🌸"}
+.m.wor{--a:#E3E6FF;--c:#9FA8F2}.m.wor span::before{content:"☁️"}
+#an{margin-left:auto;padding:3px 12px;border-radius:99px;background:#E9DEFF;font:800 13px var(--ui);color:var(--mut)}
+#ag{list-style:none;padding:0;margin-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.a{padding:16px 12px 14px;text-align:center;border-radius:24px}
+.a i{display:block;font-style:normal;font-size:34px;line-height:1.1}
+.a b{display:block;margin-top:6px;font:800 14px/1.2 var(--ui)}
+.a span{display:block;margin-top:4px;font:700 12px/1.3 var(--ui);color:var(--mut)}
+.a.off{background:#ffffff80;opacity:.6}
+.a.off i{filter:grayscale(1) opacity(.5)}
+.a.on{background:linear-gradient(160deg,#fffdf8,#ffe6f0 62%,#e9deff);box-shadow:var(--sh)}
+.a.new i{animation:tada 1s cubic-bezier(.3,1.5,.5,1)}
+@keyframes tada{0%{transform:scale(.3) rotate(-20deg)}60%{transform:scale(1.3) rotate(8deg)}}
+#ev{position:fixed;left:50%;bottom:20px;z-index:11;display:flex;gap:14px;align-items:center;width:min(440px,calc(100% - 28px));padding:14px 18px;text-align:left;cursor:pointer;border-radius:28px;background:var(--paper);box-shadow:var(--sh),0 0 0 3px #E4D9FF;opacity:0;pointer-events:none;transform:translate(-50%,40px) scale(.92);transition:opacity .35s,transform .35s}
+#ev.on{opacity:1;pointer-events:auto;transform:translate(-50%,0);animation:evp .8s cubic-bezier(.3,1.5,.5,1)}
+@keyframes evp{from{transform:translate(-50%,44px) scale(.85) rotate(-2deg)}}
+#ev.ac{background:linear-gradient(120deg,#fffdf8,#ffe9d8);box-shadow:var(--sh),0 0 0 3px #FFD9C2}
+#ev i{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;font-style:normal;font-size:28px;background:radial-gradient(circle,#fff,#F1E9FF)}
+#ev b{display:block;font:800 15px/1.2 var(--ui)}
+#ev span{display:block;margin-top:3px;font:700 21px/1.1 var(--hand);color:#6B52C0}
+@media(max-width:600px){.chs button{padding:8px 12px;font-size:13px}.cb{width:44px;height:44px;font-size:24px}#ag{grid-template-columns:1fr 1fr}#ev{bottom:12px}}
 </style>
 </head>
 <body>
@@ -154,9 +188,9 @@ footer p+p{margin-top:4px}
 <svg class="d" style="right:18%;top:60%;--s:20px;--c:#D9CCFF;--r:-6deg" fill="currentColor"><use href="#ht"/></svg>
 
 <div class="page">
-<span class="chip">MeowGPT Edition <span class="badge">· секретный режим открыт</span></span>
+<span class="chip">MeowGPT 2.0 Edition <span class="badge">· секретный режим открыт</span></span>
 <div class="stage">
-<div class="spot"></div><div class="ring"></div>
+<div class="spot"></div><div class="ring"></div><div class="cb" id="cb" aria-hidden="true">😼</div>
 <p id="q">Привет! Я MeowGPT. Показывай, что она написала</p>
 <svg id="cat" data-s="happy" viewBox="0 0 400 400" role="img" aria-label="Пушистый кот MeowGPT в очках за ноутбуком">
 <defs>
@@ -213,6 +247,8 @@ footer p+p{margin-top:4px}
 
 <h1>Ксю, что ты опять имела в виду?</h1>
 <p class="sub">MeowGPT постарается разобраться</p>
+<div class="chs" role="group" aria-label="Характер кота"></div>
+<p id="cdesc"></p>
 
 <div class="pad">
 <label for="in">Сообщение Ксю</label>
@@ -224,6 +260,7 @@ footer p+p{margin-top:4px}
 
 <div id="res" hidden>
 <div id="vd"></div>
+<div id="rx" hidden></div>
 <div id="ms"></div>
 <div id="dt"></div>
 <div class="row">
@@ -235,6 +272,7 @@ footer p+p{margin-top:4px}
 </div>
 
 <div class="hs"><h2><svg fill="currentColor"><use href="#pw"/></svg>Последние анализы</h2><ul id="hist"></ul></div>
+<div class="hs"><h2><svg fill="currentColor"><use href="#pw"/></svg>Коллекция достижений<span id="an"></span></h2><ul id="ag"></ul></div>
 <footer><p id="ft"></p><p>Это шутка, а не настоящий психологический анализ. Сделано с любовью для Ксю.</p></footer>
 </div>
 
@@ -244,6 +282,8 @@ footer p+p{margin-top:4px}
 <p id="s2">Александр, вообще-то Ксю довольно милая. Но ты и сам это знаешь ❤️</p>
 <button id="cl">Закрыть</button>
 </div></div>
+
+<div id="ev" role="status" aria-live="polite"><i id="ev-i"></i><div><b id="ev-t"></b><span id="ev-x"></span></div></div>
 
 <script>
 const $=s=>document.querySelector(s),rnd=a=>a[Math.random()*a.length|0];
@@ -310,6 +350,113 @@ const FLR=["котик","милый","целую","красив","зайка","�
 const MYS=["может","посмотрим","потом","не знаю","как хочешь","ничего","неважно","не важно","ладно","сам знаешь","..."];
 const DNG=["ладно","нормально","не злюсь","как хочешь","ничего","поговорим"," ок ","сам знаешь","делай что хочешь","не надо","опять","хорошо"];
 
+
+/* ===== MeowGPT 2.0 ===== */
+const A=s=>s.split("|"),CK="xenChar",AK="xenAch",SX="xenStats";
+const HEART=/❤|♥|💕|💖|💗|💘|💞|💓|💝|🥰|😍|😘|🌸|🥺|<3/u;
+const CH={
+snark:{n:"Ехидный",e:"😼",d:"Добродушно подкалывает Александра",g:"Ехидный режим включён. Александр, держись",
+ rx:{heart:"Александр, это точно тебе? Проверь адресата",laugh:"Не расслабляйся, Александр: смеются не всегда с тобой",paren:"Александр, тебя, кажется, пытаются заболтать",idk:"Перевод: «Александр, догадайся сам»",thanks:"Не делай вид, что ты что-то сделал",night:"Александр, не переписывай это до утра",morning:"Ответь быстрее, чем кот умоется",long:"Александр, дыши. Нас ждёт чтение"}},
+cute:{n:"Милый",e:"🥰",d:"Умиляется и мурчит от каждого слова",g:"Мур-мур! Давай читать что-нибудь хорошее",
+ mood:{shock:A("Ой-ой, это громко для моих ушек|Мяу?! Но всё равно хочется обнять"),tired:A("Я немножко устал, но всё ещё вас люблю|Мур… пять минут на мурчание и дальше"),happy:A("Мур-мур-мур! Тут так тепло|Моё сердечко сейчас растает"),embarrassed:A("Ой, у меня щёчки розовые!|Так мило, что я спрячусь за лапки"),idle:A("Спокойное сообщение. Тоже милое, по-своему|Мур. Я пока просто рядом")},
+ adv:A("Ответь тепло и добавь сердечко|Скажи, что скучаешь. Ей будет приятно|Обними её словами. Коту можно доверять|Мур. Напиши в ответ что-нибудь милое"),
+ V:{sar:A("Сарказм есть, но мягкий, как тапочки"),sin:A("Искренность! Мур, как приятно"),flr:A("Кокетство! Кот прикрыл мордочку лапкой"),mys:A("Тайна, но очень милая тайна"),dng:A("Немного тревожно, но я рядом")},
+ gen:A("Кот считает, что тут много любви|Вердикт: всё будет хорошо, мур"),
+ start:A("Надеваю милые очки, начинаем!|Мур, читаю с любовью"),nu:A("Не поняли? Давай просто обнимемся|Зато мило. Это главное"),
+ rx:{heart:"Мур, у меня щёчки горят",laugh:"Ей весело, и мне тепло",paren:"Это же обнимашки скобочками",idk:"Это «не знаю» звучит очень мило",thanks:"Такая вежливая, прямо растаю",night:"Спи сладко, мяу-мур",morning:"Солнышко встало, и кот улыбается",long:"Мне нравится, когда она много рассказывает"}},
+det:{n:"Детектив",e:"🧐",d:"Ищет скрытый смысл и подозрительные детали",g:"Дело открыто. Улики на стол, человек",
+ mood:{shock:A("Тут явная улика. Или две|Дело серьёзное. Достаю лупу"),tired:A("Следствие зашло в тупик. Нужен перекус|Версий много, фактов мало"),happy:A("Состава преступления нет. Подозрительно спокойно|Дело закрыто. Но я присмотрюсь"),embarrassed:A("Это личное. Но я занесу в протокол|Интересная деталь: розовые щёки свидетеля"),idle:A("Нейтральная формулировка. Именно это и настораживает|Ищу скрытый смысл. Пока не нашёл")},
+ adv:A("Сначала проверь факты, потом отвечай|Перечитай с лупой. Деталь важнее общего впечатления|Спроси уточняющий вопрос. Следствие любит уточнения|Не отвечай, пока не найдёшь второй смысл. Или пока не поймёшь, что его нет"),
+ V:{sar:A("Сарказм установлен. Улики: тон и дистанция"),sin:A("Мотив искренности подтверждён"),flr:A("На месте происшествия найдены следы кокетства"),mys:A("Скрытый смысл найден. Возможно, не один"),dng:A("Опасность. Рекомендую не отвечать «ок»")},
+ gen:A("Дело раскрыто. Подозреваемый: настроение|Выводы предварительные. Следствие продолжается"),
+ start:A("Достаю лупу. Дело открыто|Протокол ведётся, не отвлекайте"),nu:A("Улик маловато. Нужны ещё показания|Требую уточнений от подозреваемой"),
+ rx:{heart:"Слишком мило. Что она задумала?",laugh:"Смех может скрывать что угодно. Записываю",paren:"Скобочки: классический способ спрятать эмоцию",idk:"«Не знаю» — самая подозрительная формулировка",thanks:"Благодарность? Ищу мотив",night:"Ночное прощание. Слежу за временем",morning:"Утром она всегда на связи. Подозрительно",long:"Много слов, много улик. Читаю дальше"}},
+jeal:{n:"Ревнивый",e:"😾",d:"Ревнует к переписке и вниманию",g:"Так. А кто это ей пишет?.. Ладно, показывай",
+ mood:{shock:A("Это кому она так пишет?! Ах, тебе. Ладно|Мяу! Я напрягся. Уже ревную"),tired:A("Я устал ревновать, но продолжу|Мне нужно внимание. Желательно сейчас"),happy:A("Ладно, я тоже рад. Но немножко ревную|Хорошее сообщение. Почему не мне?"),embarrassed:A("Так, не при мне! Хотя… продолжайте|Слишком мило. Я надулся"),idle:A("Опять переписка. А кот снова сам по себе|Я не ревную. Я просто смотрю очень пристально")},
+ adv:A("Ответь ей быстро. И покажи коту|Не забудь про меня, когда будешь переписываться|Отвечай, но поглядывай на кота. Он следит|Пусть ответ будет таким, чтобы мне не было обидно"),
+ V:{sar:A("Это сарказм? Надеюсь, не мне. Нет, не мне"),sin:A("Слишком искренне. Кто разрешил?"),flr:A("Кокетство! Кому это вообще адресовано?"),mys:A("Загадочно. Что она скрывает от кота?"),dng:A("Опасность! Но её внимание всё равно приятно")},
+ gen:A("Вердикт: коту уделяют мало внимания|Ладно, засчитано. Но я всё запомнил"),
+ start:A("Так, смотрим, кто там пишет…|Читаю очень пристально. Просто так"),nu:A("Не поняли? Зато она написала. Тебе. А не мне|Ладно, спроси сам. Но ответь потом мне"),
+ rx:{heart:"Эти сердечки точно тебе? Ладно, тебе",laugh:"Над чем смеётся? Надо мной тоже можно",paren:"Мне скобочек не пишут. Я заметил",idk:"Мне она такого «не знаю» не писала",thanks:"«Спасибо» тебе? А мне?",night:"Спокойной ночи… А мне пожелать?",morning:"Доброе утро ему, а мне ни слова",long:"Столько слов ему. Кот ревнует молча"}},
+care:{n:"Заботливый",e:"🫶",d:"Успокаивает и просит не накручивать себя",g:"Всё хорошо. Дышим вместе и читаем спокойно",
+ mood:{shock:A("Спокойно, дышим. Это всего лишь сообщение|Без паники. Разберёмся по шагам"),tired:A("Ничего страшного, если не всё понятно|Можно сделать паузу и выпить чаю"),happy:A("Видишь? Всё хорошо. Можно выдохнуть|Тепло и спокойно. Я рад"),embarrassed:A("Какая нежность. Береги её|Тут много заботы. Это приятно"),idle:A("Обычное сообщение. Не ищи в нём подвох|Всё в порядке. Правда")},
+ adv:A("Не накручивай себя. Ответь просто и честно|Сделай вдох. Ответ подождёт минуту|Если не понял, спроси мягко. Это нормально|Ты справишься. Она, скорее всего, тоже волнуется"),
+ V:{sar:A("Колючесть заметна, но не принимай близко к сердцу"),sin:A("Это звучит искренне. Можно расслабиться"),flr:A("Тёплые, нежные слова. Улыбнись"),mys:A("Недосказанность — не повод для паники"),dng:A("Напряжение есть, но оно решаемо. Говори спокойно")},
+ gen:A("Вердикт: всё не так страшно, как кажется|Помни: переписка — это не экзамен"),
+ start:A("Читаю спокойно, без спешки|Не волнуйся, я рядом и читаю"),nu:A("Не страшно, что не понял. Спроси прямо|Давай не винить себя. Просто уточним"),
+ rx:{heart:"Хорошее сообщение. Можно улыбнуться",laugh:"Смех — это отлично. Не ищи подвоха",paren:"Скобочки — это просто скобочки. Не накручивай",idk:"«Не знаю» — это нормально. Не драматизируй",thanks:"Вот видишь, всё хорошо",night:"Пусть вам обоим приснится что-то тёплое",morning:"Хорошее начало дня. Вдохни и ответь",long:"Читай по абзацу, спокойно"}}
+};
+const OBS={heart:A("Сердечки в эфире!|Обнаружены сердечки.|Сердечек тут больше, чем в моей миске."),laugh:A("Ахах зафиксирован.|Кто-то смеётся. Это хорошо.|Лол принят к сведению."),paren:A("Скобочки пошли косяком!|Слишком много скобочек подряд.|Скобочный залп!"),idk:A("Прозвучало «не знаю».|Классическое «не знаю».|Снова «не знаю»."),thanks:A("Сказано «спасибо».|Благодарность замечена.|Вежливое слово засчитано."),night:A("Звучит «спокойной ночи».|Найдено ночное пожелание.|Кажется, пора спать."),morning:A("«Доброе утро» принято.|Утреннее приветствие в эфире.|Кто-то уже проснулся."),long:A("Длинное сообщение. Кот читает с ленцой.|Целая простыня текста!|Столько слов! Кот взял воды.")};
+const TR=[["heart","💗",t=>HEART.test(t)],["laugh","😹",t=>/(^|[^а-яё])(а?хах|а?ха-ха|лол|хех)|\blol\b/i.test(t)],["paren","🌀",t=>(t.match(/\)/g)||[]).length>=3],["idk","🤷",t=>/не\s+знаю/i.test(t)],["thanks","🌷",t=>/спасибо|спс|благодар/i.test(t)],["night","🌙",t=>/споки|доброй\s+ночи|сладких\s+снов/i.test(t)],["morning","☀️",t=>/доброе\s+утро|утречк/i.test(t)],["long","📜",t=>t.length>=180]];
+const EV=[
+ {i:"💡",t:"Кот внезапно всё понял!",x:"Правда, тут же забыл, что именно.",s:"happy",f:["✨","💡"]},
+ {i:"🐟",t:"Коту срочно нужна рыбка",x:"Анализ приостановлен до получения угощения.",s:"shock",f:["🐟","🐠"]},
+ {i:"🔮",t:"Кот предсказывает очередное «ахах»",x:"Оно появится совсем скоро. Кот видит будущее. Иногда.",s:"idle",f:["🔮","✨"]},
+ {i:"🎓",t:"Кот назначил себя экспертом по скобочкам",x:"",s:"happy",f:["🎓",")"]},
+ {i:"😴",t:"Кот уснул на клавиатуре",x:"ыыыыыыв ывввв — это не шифр, это кот.",s:"tired",f:["💤","💤"]}
+];
+const AD=[["first","🐾","Первое расследование","Расшифровать первое сообщение"],["five","🔎","Пять дел раскрыто","Расшифровать пять сообщений"],["long","📜","Простыня текста","Сообщение от 300 символов"],["par","🌀","Мастер скобочек","Пять скобочек в одном сообщении"],["heart","💘","Сердцеед","Сердечки в трёх сообщениях"],["cute","🌸","Милота обнаружена","Индекс милоты от 80%"],["wor","☁️","Главный накручиватель","Накручивание от 80%"],["night","🌙","Ночное дежурство","Анализ между полуночью и 5 утра"]];
+const CUTE=["мур","котик","милый","мила","зай","солнышк","обним","целую","скуча","люблю","спасибо","пожалуйста","малыш","🐱","🐾","☺","😊"];
+const WOR=["не знаю","может","ладно","ничего","потом","поговорим","почему","а вдруг","неважно","не важно","странно"];
+M.splice(4,0,["cute","Индекс милоты"],["wor","Уровень накручивания Александра"]);
+let ch=ld(CK,"snark");if(!CH[ch])ch="snark";
+let ach=ld(AK,{}),st=ld(SX,{h:0}),lastTr="";
+const chPool=(k,b,s)=>{const v=CH[ch][k];return v?(s?v[s]:v):b};
+function extra(t,salt,r){
+ const R=rng(seed(t)+salt+777),j=()=>(R()-.5)*20,l=t.toLowerCase(),h=a=>a.reduce((s,w)=>s+(l.includes(w)?1:0),0),d=r.d,hs=(t.match(new RegExp(HEART.source,"gu"))||[]).length;
+ return{cute:cl(8+15*h(CUTE)+9*hs+4*d.par+(r.flr+r.sin)/6+j()),wor:cl(10+(r.mys+r.dng+r.cnf)/5+11*h(WOR)+5*d.dots+4*d.q+(d.n>140?8:0)+j())};
+}
+function fill(e){if(e.r.cute==null||e.r.wor==null){Object.assign(e.r,extra(e.t,0,e.r));sv(K,hist)}}
+function react(e){
+ const box=$("#rx"),hit=TR.filter(x=>x[2](e.t));
+ if(ch==="det")$("#dt").textContent=$("#dt").dataset.d;
+ if(!hit.length){box.hidden=true;box.innerHTML="";return}
+ hit.sort((a,b)=>(a[0]===lastTr)-(b[0]===lastTr));
+ const use=hit.slice(0,2);lastTr=use[0][0];box.innerHTML="";box.hidden=false;
+ use.forEach(([k,ic])=>{const o=pick("o-"+k,OBS[k]),p=document.createElement("p");p.textContent=ic+" "+o+" "+CH[ch].rx[k];box.append(p)});
+ say(CH[ch].rx[lastTr]);
+}
+function burst(a){for(let i=0;i<9;i++){const h=document.createElement("span");h.className="hr";h.textContent=rnd(a);h.style.left=Math.random()*92+"vw";h.style.color="#B9A5F0";h.style.animationDelay=Math.random()*1.5+"s";document.body.append(h);setTimeout(()=>h.remove(),8500)}}
+const TQ=[];let tb=false,hid=false;
+function toast(ic,t,x,cls,fx){TQ.push([ic,t,x,cls,fx]);if(!tb)nextToast()}
+function nextToast(){
+ const a=TQ.shift(),el=$("#ev");if(!a){tb=false;return}
+ tb=true;$("#ev-i").textContent=a[0];$("#ev-t").textContent=a[1];$("#ev-x").textContent=a[2];
+ el.className="";void el.offsetWidth;el.className="on "+a[3];if(a[4])burst(a[4]);
+ clearTimeout(nextToast.t);nextToast.t=setTimeout(hideToast,5200);
+}
+function hideToast(){if(hid)return;hid=true;clearTimeout(nextToast.t);$("#ev").classList.remove("on");setTimeout(()=>{hid=false;nextToast()},450)}
+function fireEvent(){
+ const v=pick("ev",EV),p=cur?cur.r.d.par:0;mood(v.s);
+ toast(v.i,v.t,v.x||`Заключение эксперта: скобочек — ${p}. ${p>=5?"Диагноз: скобочная лихорадка.":p?"Скромно, но со вкусом.":"Скобочек нет. Кот разочарован."}`,"ev",v.f);
+}
+function renderAch(nw){
+ const g=$("#ag");g.innerHTML="";let n=0;
+ AD.forEach(([id,ic,t,d])=>{const on=!!ach[id];n+=on;g.insertAdjacentHTML("beforeend",`<li class="a ${on?"on":"off"}${id===nw?" new":""}"><i>${ic}</i><b>${t}</b><span>${d}</span></li>`)});
+ $("#an").textContent=n+" из "+AD.length;
+}
+function unlock(id,silent){
+ if(ach[id])return;ach[id]=Date.now();sv(AK,ach);renderAch(id);
+ if(!silent){const a=AD.find(x=>x[0]===id);toast(a[1],"Новое достижение!",a[2],"ac",["✨",a[1]])}
+}
+function checkAch(e){
+ const d=e.r.d;
+ if(count>=1)unlock("first");if(count>=5)unlock("five");
+ if(d.n>=300)unlock("long");if(d.par>=5)unlock("par");
+ if(st.h>=3)unlock("heart");if(e.r.cute>=80)unlock("cute");if(e.r.wor>=80)unlock("wor");
+ if(new Date().getHours()<5)unlock("night");
+}
+function after(e){
+ if(HEART.test(e.t)){st.h=(st.h||0)+1;sv(SX,st)}
+ checkAch(e);if(Math.random()<.18)setTimeout(fireEvent,1100);
+}
+function setCh(id,ann){
+ ch=id;sv(CK,id);
+ document.querySelectorAll(".chs button").forEach(b=>{const o=b.dataset.c===id;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});
+ $("#cdesc").textContent=CH[id].d;const cb=$("#cb");cb.textContent=CH[id].e;
+ if(ann){cb.style.animation="none";void cb.offsetWidth;cb.style.animation="";mood("happy");say(CH[id].g)}
+}
+
 M.forEach(([k,n],i)=>$("#ms").insertAdjacentHTML("beforeend",`<div class="m ${k}" style="--i:${i}"><span>${n}</span><b id="v-${k}">0%</b><div class="bar"><i id="b-${k}"></i></div></div>`));
 
 const seed=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
@@ -333,16 +480,17 @@ function say(t){const e=$("#q");e.textContent=t;e.classList.remove("pop");void e
 function sayRandom(key,items){say(pick(key,items))}
 const mood=s=>$("#cat").dataset.s=s;
 function pickMood(r){return r.dng>=70||r.sar>=75?"shock":r.flr>=55?"embarrassed":r.sin>=60?"happy":r.cnf>=70?"tired":"idle"}
-function verdict(r){const top=["sar","sin","flr","mys","dng"].reduce((a,b)=>r[b]>r[a]?b:a);return[pick("verdict-"+top,V[top]),pick("general-verdict",GEN)]}
+function verdict(r){const top=["sar","sin","flr","mys","dng"].reduce((a,b)=>r[b]>r[a]?b:a);return[pick(ch+"verdict-"+top,chPool("V",V[top],top)),pick(ch+"gv",chPool("gen",GEN))]}
 
 function detail(d){return`Улики: скобочек — ${d.par}, эмодзи — ${d.emo}, многоточий — ${d.dots}, вопросов — ${d.q}, восклицаний — ${d.ex}, символов — ${d.n}.`}
 function show(e){
- cur=e;const rs=$("#res");rs.hidden=false;rs.classList.remove("in");void rs.offsetWidth;rs.classList.add("in");
+ cur=e;fill(e);const rs=$("#res");rs.hidden=false;rs.classList.remove("in");void rs.offsetWidth;rs.classList.add("in");
  M.forEach(([k])=>{const b=$("#b-"+k);b.style.width="0";void b.offsetWidth;b.style.width=e.r[k]+"%";$("#v-"+k).textContent=e.r[k]+"%"});
  $("#vd").innerHTML=`${e.v[0]}<small>${e.v[1]}</small>`;
  $("#dt").textContent="";$("#dt").dataset.d=detail(e.r.d);
- const s=pickMood(e.r);mood(s);sayRandom("mood-"+s,MOOD[s]);
+ const s=pickMood(e.r);mood(s);sayRandom(ch+"mood-"+s,chPool("mood",MOOD[s],s));
  if(e.r.d.par>=3)$("#hint").textContent="Обнаружено подозрительно много скобочек";
+ react(e);
 }
 
 function run(text,salt){
@@ -351,16 +499,16 @@ function run(text,salt){
  if(!text){mood("shock");sayRandom("empty",["Пусто. Даже мне нечего расшифровывать","Тут пока пусто. Как в моей миске после завтрака","Я готов анализировать, но ты хотя бы что-нибудь вставь","Сообщение потерялось по дороге?"]);setTimeout(()=>mood("idle"),1800);$("#in").focus();return}
  busy=true;document.querySelectorAll("button").forEach(b=>b.disabled=true);
  const ms=2200+Math.random()*800,L=$("#load"),pi=$("#pi");
- L.classList.add("on");mood("analysis");sayRandom("analysis",["Надеваю очки. Не мешай, человек","Так, включаю режим внимательного кота","Сейчас разберём эту человеческую загадку","Тихо-тихо, кот проводит исследование","Проверяю усы на чувствительность к сарказму"]);
+ L.classList.add("on");mood("analysis");sayRandom(ch+"analysis",chPool("start",["Надеваю очки. Не мешай, человек","Так, включаю режим внимательного кота","Сейчас разберём эту человеческую загадку","Тихо-тихо, кот проводит исследование","Проверяю усы на чувствительность к сарказму"]));
  pi.style.transition="none";pi.style.width="0";void pi.offsetWidth;pi.style.transition=`width ${ms}ms linear`;pi.style.width="100%";
  let i=0;$("#lt").textContent=pick("step-start",STEPS);
  const iv=setInterval(()=>$("#lt").textContent=pick("step-"+i++,STEPS),ms/4.5);
  setTimeout(()=>{
   clearInterval(iv);L.classList.remove("on");busy=false;document.querySelectorAll("button").forEach(b=>b.disabled=false);
-  const r=analyze(text,salt),e={t:text,r,v:verdict(r)};
+  const r=analyze(text,salt);Object.assign(r,extra(text,salt,r));const e={t:text,r,v:verdict(r)};
   show(e);
   hist=[e,...hist].slice(0,5);sv(K,hist);renderHist();
-  count++;sv(C,count);
+  count++;sv(C,count);after(e);
   if(count===5&&!ld(SK,0)){sv(SK,1);document.body.classList.add("secret");setTimeout(secret,1400)}
  },ms);
 }
@@ -385,8 +533,8 @@ $("#go").onclick=()=>{$("#hint").textContent="";run($("#in").value,Math.random()
 $("#in").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))$("#go").click()});
 $("#in").addEventListener("input",e=>{$("#hint").textContent=((e.target.value.match(/\)/g)||[]).length>=3)?"Обнаружено подозрительно много скобочек":""});
 $("#re").onclick=()=>cur&&run(cur.t,Math.random()*1e6|0);
-$("#nu").onclick=()=>{if(!cur)return;mood("tired");sayRandom("confused",["Мяу. Я тоже ничего не понял","Перечитай ещё раз, человек","Я старался. Честно. Но загадка победила","Предлагаю спросить у неё напрямую. Я пока полежу","Может, перечитаем после перекуса?"]);$("#dt").textContent=$("#dt").dataset.d};
-$("#ask").onclick=()=>{const s=rnd(["happy","tired","shock","embarrassed","idle"]);mood(s);sayRandom("advice",ADV)};
+$("#nu").onclick=()=>{if(!cur)return;mood("tired");sayRandom(ch+"confused",chPool("nu",["Мяу. Я тоже ничего не понял","Перечитай ещё раз, человек","Я старался. Честно. Но загадка победила","Предлагаю спросить у неё напрямую. Я пока полежу","Может, перечитаем после перекуса?"]));$("#dt").textContent=$("#dt").dataset.d};
+$("#ask").onclick=()=>{const s=rnd(["happy","tired","shock","embarrassed","idle"]);mood(s);sayRandom(ch+"advice",chPool("adv",ADV))};
 $("#cp").onclick=async()=>{
  if(!cur)return;
  const txt=`КСЮ SARCASM DETECTOR (MeowGPT)\nСообщение: «${cur.t}»\n`+M.map(([k,n])=>`${n}: ${cur.r[k]}%`).join("\n")+`\nВердикт: ${cur.v[0]}. ${cur.v[1]}\n(Это шутка, а не психологический анализ)`;
@@ -399,6 +547,12 @@ addEventListener("keydown",e=>{if(e.key==="Escape")$("#cl").click()});
 if(ld(SK,0))document.body.classList.add("secret");
 $("#ft").textContent=pick("footer",QUIPS);
 renderHist();
+
+$(".chs").innerHTML=Object.entries(CH).map(([k,c])=>`<button data-c="${k}" aria-pressed="false"><em>${c.e}</em>${c.n}</button>`).join("");
+document.querySelectorAll(".chs button").forEach(b=>b.onclick=()=>{if(!busy&&b.dataset.c!==ch)setCh(b.dataset.c,1)});
+setCh(ch,0);if(ch!=="snark")say(CH[ch].g);
+if(count>=1)unlock("first",1);if(count>=5)unlock("five",1);
+renderAch();
 const catEl=$("#cat");
 addEventListener("pointermove",e=>{const r=catEl.getBoundingClientRect(),c=(v,m)=>Math.max(-m,Math.min(m,v));catEl.style.setProperty("--px",c((e.clientX-r.left-r.width/2)/r.width*14,5));catEl.style.setProperty("--py",c((e.clientY-r.top-r.height*.42)/r.height*10,4))});
 $("#in").addEventListener("focus",()=>{catEl.style.setProperty("--px",-4);catEl.style.setProperty("--py",2)});
