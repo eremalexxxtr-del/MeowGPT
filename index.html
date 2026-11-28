@@ -180,6 +180,27 @@ footer p+p{margin-top:4px}
 #ev b{display:block;font:800 15px/1.2 var(--ui)}
 #ev span{display:block;margin-top:3px;font:700 21px/1.1 var(--hand);color:#6B52C0}
 @media(max-width:600px){.chs button{padding:8px 12px;font-size:13px}.cb{width:44px;height:44px;font-size:24px}#ag{grid-template-columns:1fr 1fr}#ev{bottom:12px}}
+
+.page{padding-bottom:120px}
+#mini{position:fixed;right:14px;bottom:14px;z-index:7;display:flex;align-items:flex-end;gap:10px;pointer-events:none;visibility:hidden;opacity:0;transform:translateY(36px) scale(.7);transform-origin:100% 100%;transition:opacity .35s,transform .6s cubic-bezier(.3,1.5,.5,1),visibility 0s .6s}
+#mini.on{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+#mini:not(.on) svg *{animation-play-state:paused!important}
+.mw{position:relative;flex:none;width:92px;height:92px}
+#mini.on .mw{pointer-events:auto}
+#mc{width:100%;height:100%;overflow:hidden;cursor:pointer;border-radius:50%;background:radial-gradient(circle at 50% 38%,#FFE3D1,#FFC9DC 62%,#E4D9FF);border:3px solid #fffdf8;box-shadow:var(--sh),0 0 0 3px #D9CCFF;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+#mc:hover{transform:translateY(-3px) rotate(-3deg)}
+#mc:focus-visible{outline:3px solid var(--lil);outline-offset:4px}
+#mcat{display:block;width:100%;height:100%}
+#mcat *{transition:opacity .5s,transform .8s cubic-bezier(.3,1.3,.5,1)}
+#mcat .look{transition:transform .3s ease-out;transform:translate(calc(var(--px,0)*1px),calc(var(--py,0)*1px))}
+#mhead{transform-origin:200px 256px}
+[data-s=tired] #mhead{transform:translateY(78px) rotate(-6deg)}
+.mup{position:absolute;right:-3px;top:-3px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--lil);color:#fff;font:800 15px/1 var(--ui);font-style:normal;box-shadow:0 3px 8px -2px #7a5cc099;pointer-events:none}
+#mq{position:relative;max-width:min(230px,calc(100vw - 150px));margin-bottom:34px;padding:9px 14px 7px;text-align:left;background:var(--paper);border-radius:20px;box-shadow:var(--sh);font:700 20px/1.08 var(--hand);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;opacity:0;visibility:hidden;transform:translateX(12px) scale(.92);transform-origin:100% 80%;transition:opacity .3s,transform .4s cubic-bezier(.3,1.4,.5,1),visibility 0s .4s}
+#mini.say #mq{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+@media(hover:hover){#mini:hover #mq{opacity:1;visibility:visible;transform:none;transition-delay:0s}}
+@media(max-width:900px){body.mini-on #ev{bottom:112px}}
+@media(max-width:600px){#mini{right:10px;bottom:10px}.mw{width:76px;height:76px}#mq{font-size:19px;margin-bottom:26px}}
 </style>
 </head>
 <body>
@@ -304,6 +325,8 @@ footer p+p{margin-top:4px}
 <button id="cl">Закрыть</button>
 </div></div>
 
+<div id="mini"><p id="mq"></p><div class="mw"><div id="mc" role="button" tabindex="0" aria-label="Мини-кот. Нажми, чтобы вернуться наверх" title="Наверх, к коту"><svg id="mcat" viewBox="40 10 320 320" aria-hidden="true"></svg></div><i class="mup" aria-hidden="true">↑</i></div></div>
+
 <div id="ev" role="status" aria-live="polite"><i id="ev-i"></i><div><b id="ev-t"></b><span id="ev-x"></span></div></div>
 
 <script>
@@ -415,7 +438,7 @@ care:{n:"Заботливый",e:"🫶",d:"Успокаивает и проси�
  rx:{heart:"Хорошее сообщение. Можно улыбнуться",laugh:"Смех — это отлично. Не ищи подвоха",paren:"Скобочки — это просто скобочки. Не накручивай",idk:"«Не знаю» — это нормально. Не драматизируй",thanks:"Вот видишь, всё хорошо",night:"Пусть вам обоим приснится что-то тёплое",morning:"Хорошее начало дня. Вдохни и ответь",long:"Читай по абзацу, спокойно"}}
 };
 const OBS={heart:A("Сердечки в эфире!|Обнаружены сердечки.|Сердечек тут больше, чем в моей миске."),laugh:A("Ахах зафиксирован.|Кто-то смеётся. Это хорошо.|Лол принят к сведению."),paren:A("Скобочки пошли косяком!|Слишком много скобочек подряд.|Скобочный залп!"),idk:A("Прозвучало «не знаю».|Классическое «не знаю».|Снова «не знаю»."),thanks:A("Сказано «спасибо».|Благодарность замечена.|Вежливое слово засчитано."),night:A("Звучит «спокойной ночи».|Найдено ночное пожелание.|Кажется, пора спать."),morning:A("«Доброе утро» принято.|Утреннее приветствие в эфире.|Кто-то уже проснулся."),long:A("Длинное сообщение. Кот читает с ленцой.|Целая простыня текста!|Столько слов! Кот взял воды.")};
-const TR=[["heart","💗",t=>HEART.test(t)],["laugh","😹",t=>/(^|[^а-яё])(а?хах|а?ха-ха|лол|хех)|lol/i.test(t)],["paren","🌀",t=>(t.match(/\)/g)||[]).length>=3],["idk","🤷",t=>/(^|[^а-яё])не\s+знаю(?=$|[^а-яё])/i.test(t)],["thanks","🌷",t=>/(^|[^а-яё])(спасибо|спс|благодар[а-яё]*)(?=$|[^а-яё])/i.test(t)],["night","🌙",t=>/(^|[^а-яё])(споки|доброй\s+ночи|сладких\s+снов)(?=$|[^а-яё])/i.test(t)],["morning","☀️",t=>/(^|[^а-яё])(доброе\s+утро|утречк[а-яё]*)(?=$|[^а-яё])/i.test(t)],["long","📜",t=>t.length>=180]];
+const TR=[["heart","💗",t=>HEART.test(t)],["laugh","😹",t=>/(^|[^а-яё])(а?хах|а?ха-ха|лол|хех)|\blol\b/i.test(t)],["paren","🌀",t=>(t.match(/\)/g)||[]).length>=3],["idk","🤷",t=>/(^|[^а-яё])не\s+знаю(?=$|[^а-яё])/i.test(t)],["thanks","🌷",t=>/(^|[^а-яё])(спасибо|спс|благодар[а-яё]*)(?=$|[^а-яё])/i.test(t)],["night","🌙",t=>/(^|[^а-яё])(споки|доброй\s+ночи|сладких\s+снов)(?=$|[^а-яё])/i.test(t)],["morning","☀️",t=>/(^|[^а-яё])(доброе\s+утро|утречк[а-яё]*)(?=$|[^а-яё])/i.test(t)],["long","📜",t=>t.length>=180]];
 const EV=[
  {i:"💡",t:"Кот внезапно всё понял!",x:"Правда, тут же забыл, что именно.",s:"happy",f:["✨","💡"]},
  {i:"🐟",t:"Коту срочно нужна рыбка",x:"Анализ приостановлен до получения угощения.",s:"shock",f:["🐟","🐠"]},
@@ -431,13 +454,13 @@ let ch=ld(CK,"snark");if(!CH[ch])ch="snark";
 let ach=ld(AK,{}),st=ld(SX,{h:0}),lastTr="";
 const chPool=(k,b,s)=>{const v=CH[ch][k];return v?(s?v[s]:v):b};
 
-function escRe(s){return s.replace(/[.*+?^${}()|[\]\]/g,"\$&")}
+function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
 function hasToken(rawLower,spacedTokens,w){
  if(w==="...")return rawLower.includes("...");
  if(/\p{Extended_Pictographic}/u.test(w))return rawLower.includes(w);
  const pref=w.endsWith("*");
  const clean=pref?w.slice(0,-1):w;
- const re=new RegExp("(^|\s)"+escRe(clean)+(pref?"[а-яёa-z0-9-]*":"")+"(?=\s|$)","iu");
+ const re=new RegExp("(^|\\s)"+escRe(clean)+(pref?"[а-яёa-z0-9-]*":"")+"(?=\\s|$)","iu");
  return re.test(spacedTokens);
 }
 const normTokens=l=>" "+l.replace(/[^а-яёa-z0-9-]+/giu," ").trim()+" ";
@@ -519,9 +542,9 @@ function analyze(t,salt){
  return{sar,sin,flr,mys,dng,cnf,top,d:{par,emo,dots,q,ex,n}};
 }
 
-function say(t){const e=$("#q");e.textContent=t;e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop")}
+function say(t){const e=$("#q");e.textContent=t;e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop");miniSay(t)}
 function sayRandom(key,items){say(pick(key,items))}
-const mood=s=>$("#cat").dataset.s=s;
+const mood=s=>{$("#cat").dataset.s=s;miniMood(s)};
 function pickMood(r){return r.dng>=70||r.sar>=75?"shock":r.flr>=55?"embarrassed":r.sin>=60?"happy":r.cnf>=70?"tired":"idle"}
 function verdict(r){const top=r.top||["sar","sin","flr","mys","dng"].reduce((a,b)=>r[b]>r[a]?b:a);return[pick(ch+"verdict-"+top,chPool("V",V[top],top)),pick(ch+"gv",chPool("gen",GEN))]}
 
@@ -611,12 +634,7 @@ $("#rep").onclick=()=>{
 };
 $("#cp").onclick=()=>{
  if(!cur)return;
- const txt=`КСЮ SARCASM DETECTOR (MeowGPT)
-Сообщение: «${cur.t}»
-`+M.map(([k,n])=>`${n}: ${cur.r[k]}%`).join("
-")+`
-Вердикт: ${cur.v[0]}. ${cur.v[1]}
-(Это шутка, а не психологический анализ)`;
+ const txt=`КСЮ SARCASM DETECTOR (MeowGPT)\nСообщение: «${cur.t}»\n`+M.map(([k,n])=>`${n}: ${cur.r[k]}%`).join("\n")+`\nВердикт: ${cur.v[0]}. ${cur.v[1]}\n(Это шутка, а не психологический анализ)`;
  copyText(txt,$("#cp"),"Копировать результат");
 };
 $("#clrHist").onclick=()=>{
@@ -643,11 +661,46 @@ if(ld(SK,0))document.body.classList.add("secret");
 $("#ft").textContent=pick("footer",QUIPS);
 renderHist();
 
+/* ===== Floating mini-cat ===== */
+var mTm;
+function miniSay(t){
+ const m=$("#mini"),q=$("#mq");if(!m||!q)return;
+ q.textContent=t;q.classList.remove("pop");void q.offsetWidth;q.classList.add("pop");
+ m.classList.add("say");clearTimeout(mTm);mTm=setTimeout(()=>m.classList.remove("say"),6500);
+}
+function miniMood(s){const m=$("#mcat");if(m)m.dataset.s=s}
+function miniShow(on){
+ const m=$("#mini");if(m.classList.contains("on")===on)return;
+ m.classList.toggle("on",on);document.body.classList.toggle("mini-on",on);
+ if(on)miniSay($("#q").textContent);
+}
+function toTop(){const rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:0,behavior:rm?"auto":"smooth"})}
+function miniInit(){
+ const src=$("#cat"),dst=$("#mcat"),mc=$("#mc");
+ let h=src.innerHTML;
+ ["fr","sh","ir","lp","fur","bl","lc","head"].forEach(i=>{h=h.split('id="'+i+'"').join('id="m'+i+'"').split("url(#"+i+")").join("url(#m"+i+")")});
+ dst.innerHTML=h;dst.dataset.s=src.dataset.s;
+ mc.addEventListener("click",toTop);
+ mc.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toTop()}});
+ addEventListener("pointermove",e=>{
+  if(!$("#mini").classList.contains("on"))return;
+  const r=dst.getBoundingClientRect(),c=(v,m)=>Math.max(-m,Math.min(m,v));
+  dst.style.setProperty("--px",c((e.clientX-r.left-r.width/2)/r.width*14,5));
+  dst.style.setProperty("--py",c((e.clientY-r.top-r.height*.42)/r.height*10,4));
+ });
+ if("IntersectionObserver" in window){
+  new IntersectionObserver(([en])=>miniShow(en.intersectionRatio<.15),{threshold:[0,.15,.5]}).observe(src);
+ }else{
+  const f=()=>miniShow(src.getBoundingClientRect().bottom<80);addEventListener("scroll",f,{passive:true});f();
+ }
+}
+
 $(".chs").innerHTML=Object.entries(CH).map(([k,c])=>`<button data-c="${k}" aria-pressed="false"><em>${c.e}</em>${c.n}</button>`).join("");
 document.querySelectorAll(".chs button").forEach(b=>b.onclick=()=>{if(!busy&&b.dataset.c!==ch)setCh(b.dataset.c,1)});
 setCh(ch,0);if(ch!=="snark")say(CH[ch].g);
 if(count>=1)unlock("first",1);if(count>=5)unlock("five",1);
 renderAch();
+miniInit();
 const catEl=$("#cat");
 addEventListener("pointermove",e=>{const r=catEl.getBoundingClientRect(),c=(v,m)=>Math.max(-m,Math.min(m,v));catEl.style.setProperty("--px",c((e.clientX-r.left-r.width/2)/r.width*14,5));catEl.style.setProperty("--py",c((e.clientY-r.top-r.height*.42)/r.height*10,4))});
 $("#in").addEventListener("focus",()=>{catEl.style.setProperty("--px",-4);catEl.style.setProperty("--py",2)});
