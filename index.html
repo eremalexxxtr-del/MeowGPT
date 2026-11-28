@@ -76,12 +76,22 @@ textarea::placeholder{color:#7b6a9b88}
 #dt:empty{display:none}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .row button{padding:11px 18px;border-radius:99px;font-size:14px;font-weight:800;box-shadow:0 4px 0 #0000001a;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
-#re{background:#E4D9FF}#cp{background:#FFD3E2}#nu{background:#FFE0C9}#ask{background:#EBDFFF}
+#re{background:#E4D9FF}#cp{background:#FFD3E2}#nu{background:#FFE0C9}#ask{background:#EBDFFF}#rep{background:#D9F3E8}
 .row button:hover:not(:disabled){transform:translateY(-3px) rotate(-1.5deg)}
 .row button:active:not(:disabled){transform:translateY(1px)}
+#replies{margin-top:16px;padding:16px 18px;border-radius:24px;background:#F8F4FF;border:2px dashed #D9CCFF}
+#replies[hidden]{display:none}
+#replies h3{font:800 14px var(--ui);color:var(--mut);margin-bottom:10px}
+.rlist{display:grid;gap:8px}
+.rlist button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:10px 14px;border-radius:16px;background:var(--paper);box-shadow:0 4px 12px -8px #7a5cc088;text-align:left;font:700 22px/1.12 var(--hand);color:var(--ink);transition:transform .2s}
+.rlist button:hover{transform:translateX(4px)}
+.rlist button span:last-child{font:800 11px var(--ui);color:var(--mut);padding:3px 9px;border-radius:99px;background:#EFE6FF;white-space:nowrap}
 .hs{margin-top:48px;text-align:left}
+.hhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
 h2{display:flex;align-items:center;gap:10px;font:800 22px var(--ui)}
 h2 svg{width:22px;height:22px;color:var(--lil)}
+.clr{padding:6px 13px;border-radius:99px;background:#ffffffb3;box-shadow:0 3px 0 #00000014;font:800 12px var(--ui);color:var(--mut);transition:transform .2s,color .2s}
+.clr:hover{transform:translateY(-2px);color:#B83A78}
 #hist{list-style:none;padding:0;margin-top:14px;display:grid;gap:8px}
 #hist button{width:100%;display:flex;justify-content:space-between;gap:14px;align-items:center;text-align:left;padding:12px 18px;background:#fffdf8;border-radius:20px;box-shadow:0 6px 16px -10px #7a5cc077;font:700 22px/1.1 var(--hand);transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
 #hist button:hover:not(:disabled){transform:translateX(6px) rotate(-.5deg)}
@@ -268,16 +278,27 @@ footer p+p{margin-top:4px}
 <button id="cp">Копировать результат</button>
 <button id="nu">Я ничего не понял</button>
 <button id="ask">Спросить у кота</button>
+<button id="rep">Что ответить?</button>
+</div>
+<div id="replies" hidden>
+<h3>Варианты ответа от кота (нажми, чтобы скопировать):</h3>
+<div class="rlist" id="rlist"></div>
 </div>
 </div>
 
-<div class="hs"><h2><svg fill="currentColor"><use href="#pw"/></svg>Последние анализы</h2><ul id="hist"></ul></div>
-<div class="hs"><h2><svg fill="currentColor"><use href="#pw"/></svg>Коллекция достижений<span id="an"></span></h2><ul id="ag"></ul></div>
+<div class="hs">
+<div class="hhead"><h2><svg fill="currentColor"><use href="#pw"/></svg>Последние анализы</h2><button class="clr" id="clrHist" title="Очистить историю">Очистить</button></div>
+<ul id="hist"></ul>
+</div>
+<div class="hs">
+<div class="hhead"><h2><svg fill="currentColor"><use href="#pw"/></svg>Коллекция достижений<span id="an"></span></h2><button class="clr" id="clrAll" title="Сбросить весь прогресс">Сброс</button></div>
+<ul id="ag"></ul>
+</div>
 <footer><p id="ft"></p><p>Это шутка, а не настоящий психологический анализ. Сделано с любовью для Ксю.</p></footer>
 </div>
 
-<div id="ov"><div class="card">
-<h2>MeowGPT сообщает</h2>
+<div id="ov" role="dialog" aria-modal="true" aria-labelledby="ov-t"><div class="card">
+<h2 id="ov-t">MeowGPT сообщает</h2>
 <p>Поздравляем! Вы прошли пять уровней непонимания. Но это только 50% её персоналити</p>
 <p id="s2">Александр, вообще-то Ксю довольно милая. Но ты и сам это знаешь ❤️</p>
 <button id="cl">Закрыть</button>
@@ -300,7 +321,7 @@ function pick(key,items){
 const K="xenHist",C="xenCount",SK="xenSecret";
 const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch{return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let hist=ld(K,[]),count=ld(C,0),cur=null,busy=false;
+let hist=ld(K,[]),count=ld(C,0),cur=null,busy=false,prevFocus=null;
 const M=[["sar","Сарказм"],["sin","Искренность"],["flr","Кокетство"],["mys","Загадочность"],["dng","Уровень опасности для Александра"],["cnf","Вероятность того, что Александр снова ничего не понял"]];
 const QUIPS=[
  "Мяу. Я тоже ничего не понял","Перечитай ещё раз, человек","Мне за это хотя бы корм дадут?","Обнаружено подозрительно много скобочек",
@@ -344,12 +365,19 @@ const ADV=[
  "Добавь котика. Котик ещё никому не мешал","Спроси прямо, но мягко. Я верю в тебя",
  "Не устраивай расследование. Я тут уже один расследую"
 ];
-const SAR=["конечно","ну да","ага","да-да","отлично","класс","молодец","как скажешь","прекрасно","супер","спасибо","умн","гениал","браво","ну-ну"];
-const SIN=["люблю","скучаю","прости","честно","правда","рада","ценю","обнима","важно","горжусь"];
-const FLR=["котик","милый","целую","красив","зайка","хочу","приходи","обнять","солнышко","😘","❤","😏","🥰"];
+const SAR=["конечно","ну да","ага","да-да","отлично","класс","молодец","как скажешь","прекрасно","супер","спасибо","умн*","гениал*","браво","ну-ну"];
+const SIN=["люблю","скучаю","прости","честно","правда","рада","ценю","обнима*","важно","горжусь"];
+const FLR=["котик","милый","целую","красив*","зайка","хочу","приходи","обнять","солнышко","😘","❤","😏","🥰"];
 const MYS=["может","посмотрим","потом","не знаю","как хочешь","ничего","неважно","не важно","ладно","сам знаешь","..."];
-const DNG=["ладно","нормально","не злюсь","как хочешь","ничего","поговорим"," ок ","сам знаешь","делай что хочешь","не надо","опять","хорошо"];
+const DNG=["ладно","нормально","не злюсь","как хочешь","ничего","поговорим","ок","сам знаешь","делай что хочешь","не надо","опять","хорошо"];
 
+const REPLIES={
+ sar:["Я понял намёк, исправляюсь 😅","Ладно-ладно, ты права, с меня вкусняшка 🍫","Звучит как повод срочно тебя обнять"],
+ sin:["И я тебя очень целую и обнимаю ❤️","Спасибо, что сказала прямо — мне это правда важно","Так тепло стало от твоих слов 🐾"],
+ flr:["Осторожно, после таких слов я приеду быстрее 😏","Ты специально делаешь так, чтобы я улыбался? 🥰","Мур. Продолжай в том же духе ✨"],
+ mys:["Я чувствую, что тут есть продолжение — расскажешь? 👀","Если захочешь поделиться подробностями, я весь во внимании","Не буду гадать, просто спрошу: как ты на самом деле?"],
+ dng:["Давай спокойно обсудим, я не хочу, чтобы ты расстраивалась","Я на твоей стороне. Расскажи, что не так?","Никаких «ок»: я слушаю тебя внимательно ❤️"]
+};
 
 /* ===== MeowGPT 2.0 ===== */
 const A=s=>s.split("|"),CK="xenChar",AK="xenAch",SX="xenStats";
@@ -387,7 +415,7 @@ care:{n:"Заботливый",e:"🫶",d:"Успокаивает и проси�
  rx:{heart:"Хорошее сообщение. Можно улыбнуться",laugh:"Смех — это отлично. Не ищи подвоха",paren:"Скобочки — это просто скобочки. Не накручивай",idk:"«Не знаю» — это нормально. Не драматизируй",thanks:"Вот видишь, всё хорошо",night:"Пусть вам обоим приснится что-то тёплое",morning:"Хорошее начало дня. Вдохни и ответь",long:"Читай по абзацу, спокойно"}}
 };
 const OBS={heart:A("Сердечки в эфире!|Обнаружены сердечки.|Сердечек тут больше, чем в моей миске."),laugh:A("Ахах зафиксирован.|Кто-то смеётся. Это хорошо.|Лол принят к сведению."),paren:A("Скобочки пошли косяком!|Слишком много скобочек подряд.|Скобочный залп!"),idk:A("Прозвучало «не знаю».|Классическое «не знаю».|Снова «не знаю»."),thanks:A("Сказано «спасибо».|Благодарность замечена.|Вежливое слово засчитано."),night:A("Звучит «спокойной ночи».|Найдено ночное пожелание.|Кажется, пора спать."),morning:A("«Доброе утро» принято.|Утреннее приветствие в эфире.|Кто-то уже проснулся."),long:A("Длинное сообщение. Кот читает с ленцой.|Целая простыня текста!|Столько слов! Кот взял воды.")};
-const TR=[["heart","💗",t=>HEART.test(t)],["laugh","😹",t=>/(^|[^а-яё])(а?хах|а?ха-ха|лол|хех)|\blol\b/i.test(t)],["paren","🌀",t=>(t.match(/\)/g)||[]).length>=3],["idk","🤷",t=>/не\s+знаю/i.test(t)],["thanks","🌷",t=>/спасибо|спс|благодар/i.test(t)],["night","🌙",t=>/споки|доброй\s+ночи|сладких\s+снов/i.test(t)],["morning","☀️",t=>/доброе\s+утро|утречк/i.test(t)],["long","📜",t=>t.length>=180]];
+const TR=[["heart","💗",t=>HEART.test(t)],["laugh","😹",t=>/(^|[^а-яё])(а?хах|а?ха-ха|лол|хех)|lol/i.test(t)],["paren","🌀",t=>(t.match(/\)/g)||[]).length>=3],["idk","🤷",t=>/(^|[^а-яё])не\s+знаю(?=$|[^а-яё])/i.test(t)],["thanks","🌷",t=>/(^|[^а-яё])(спасибо|спс|благодар[а-яё]*)(?=$|[^а-яё])/i.test(t)],["night","🌙",t=>/(^|[^а-яё])(споки|доброй\s+ночи|сладких\s+снов)(?=$|[^а-яё])/i.test(t)],["morning","☀️",t=>/(^|[^а-яё])(доброе\s+утро|утречк[а-яё]*)(?=$|[^а-яё])/i.test(t)],["long","📜",t=>t.length>=180]];
 const EV=[
  {i:"💡",t:"Кот внезапно всё понял!",x:"Правда, тут же забыл, что именно.",s:"happy",f:["✨","💡"]},
  {i:"🐟",t:"Коту срочно нужна рыбка",x:"Анализ приостановлен до получения угощения.",s:"shock",f:["🐟","🐠"]},
@@ -396,14 +424,27 @@ const EV=[
  {i:"😴",t:"Кот уснул на клавиатуре",x:"ыыыыыыв ывввв — это не шифр, это кот.",s:"tired",f:["💤","💤"]}
 ];
 const AD=[["first","🐾","Первое расследование","Расшифровать первое сообщение"],["five","🔎","Пять дел раскрыто","Расшифровать пять сообщений"],["long","📜","Простыня текста","Сообщение от 300 символов"],["par","🌀","Мастер скобочек","Пять скобочек в одном сообщении"],["heart","💘","Сердцеед","Сердечки в трёх сообщениях"],["cute","🌸","Милота обнаружена","Индекс милоты от 80%"],["wor","☁️","Главный накручиватель","Накручивание от 80%"],["night","🌙","Ночное дежурство","Анализ между полуночью и 5 утра"]];
-const CUTE=["мур","котик","милый","мила","зай","солнышк","обним","целую","скуча","люблю","спасибо","пожалуйста","малыш","🐱","🐾","☺","😊"];
+const CUTE=["мур*","котик*","милый","мила*","зай*","солнышк*","обним*","целую","скуча*","люблю","спасибо","пожалуйста","малыш*","🐱","🐾","☺","😊"];
 const WOR=["не знаю","может","ладно","ничего","потом","поговорим","почему","а вдруг","неважно","не важно","странно"];
 M.splice(4,0,["cute","Индекс милоты"],["wor","Уровень накручивания Александра"]);
 let ch=ld(CK,"snark");if(!CH[ch])ch="snark";
 let ach=ld(AK,{}),st=ld(SX,{h:0}),lastTr="";
 const chPool=(k,b,s)=>{const v=CH[ch][k];return v?(s?v[s]:v):b};
+
+function escRe(s){return s.replace(/[.*+?^${}()|[\]\]/g,"\$&")}
+function hasToken(rawLower,spacedTokens,w){
+ if(w==="...")return rawLower.includes("...");
+ if(/\p{Extended_Pictographic}/u.test(w))return rawLower.includes(w);
+ const pref=w.endsWith("*");
+ const clean=pref?w.slice(0,-1):w;
+ const re=new RegExp("(^|\s)"+escRe(clean)+(pref?"[а-яёa-z0-9-]*":"")+"(?=\s|$)","iu");
+ return re.test(spacedTokens);
+}
+const normTokens=l=>" "+l.replace(/[^а-яёa-z0-9-]+/giu," ").trim()+" ";
+
 function extra(t,salt,r){
- const R=rng(seed(t)+salt+777),j=()=>(R()-.5)*20,l=t.toLowerCase(),h=a=>a.reduce((s,w)=>s+(l.includes(w)?1:0),0),d=r.d,hs=(t.match(new RegExp(HEART.source,"gu"))||[]).length;
+ const R=rng(seed(t)+salt+777),j=()=>(R()-.5)*20,l=t.toLowerCase(),tok=normTokens(l);
+ const h=a=>a.reduce((s,w)=>s+(hasToken(l,tok,w)?1:0),0),d=r.d,hs=(t.match(new RegExp(HEART.source,"gu"))||[]).length;
  return{cute:cl(8+15*h(CUTE)+9*hs+4*d.par+(r.flr+r.sin)/6+j()),wor:cl(10+(r.mys+r.dng+r.cnf)/5+11*h(WOR)+5*d.dots+4*d.q+(d.n>140?8:0)+j())};
 }
 function fill(e){if(e.r.cute==null||e.r.wor==null){Object.assign(e.r,extra(e.t,0,e.r));sv(K,hist)}}
@@ -426,6 +467,7 @@ function nextToast(){
  clearTimeout(nextToast.t);nextToast.t=setTimeout(hideToast,5200);
 }
 function hideToast(){if(hid)return;hid=true;clearTimeout(nextToast.t);$("#ev").classList.remove("on");setTimeout(()=>{hid=false;nextToast()},450)}
+$("#ev").onclick=hideToast;
 function fireEvent(){
  const v=pick("ev",EV),p=cur?cur.r.d.par:0;mood(v.s);
  toast(v.i,v.t,v.x||`Заключение эксперта: скобочек — ${p}. ${p>=5?"Диагноз: скобочная лихорадка.":p?"Скромно, но со вкусом.":"Скобочек нет. Кот разочарован."}`,"ev",v.f);
@@ -464,8 +506,8 @@ const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.i
 const cl=v=>Math.max(3,Math.min(99,Math.round(v)));
 
 function analyze(t,salt){
- const R=rng(seed(t)+salt),j=()=>(R()-.5)*20,l=t.toLowerCase(),p=" "+l.replace(/[.,!?…()]/g," ")+" ",n=t.length;
- const c=re=>(t.match(re)||[]).length,hit=a=>a.reduce((s,w)=>s+((w==="..."?l:p).includes(w)?1:0),0);
+ const R=rng(seed(t)+salt),j=()=>(R()-.5)*20,l=t.toLowerCase(),tok=normTokens(l),n=t.length;
+ const c=re=>(t.match(re)||[]).length,hit=a=>a.reduce((s,w)=>s+(hasToken(l,tok,w)?1:0),0);
  const par=c(/\)/g),q=c(/\?/g),ex=c(/!/g),dots=c(/\.{2,}|…/g),emo=c(/\p{Extended_Pictographic}/gu),caps=c(/[А-ЯЁA-Z]/g)/Math.max(n,1);
  const sar=cl(12+17*hit(SAR)+4*ex+caps*60+(n<25?10:0)+j());
  const sin=cl(28+18*hit(SIN)+5*emo-8*hit(SAR)+(n>80?12:0)+j());
@@ -473,18 +515,20 @@ function analyze(t,salt){
  const mys=cl(15+14*hit(MYS)+9*dots+5*q+(n<20?20:0)+j());
  const dng=cl(10+14*hit(DNG)+8*hit(SAR)+6*dots+caps*80+(ex>1?10:0)+(n<12?14:0)+j());
  const cnf=cl(15+(sar+mys+dng)/5+(n<20?12:0)+j());
- return{sar,sin,flr,mys,dng,cnf,d:{par,emo,dots,q,ex,n}};
+ const top=["sar","sin","flr","mys","dng"].reduce((a,b)=>({sar,sin,flr,mys,dng}[b]>{sar,sin,flr,mys,dng}[a]?b:a));
+ return{sar,sin,flr,mys,dng,cnf,top,d:{par,emo,dots,q,ex,n}};
 }
 
 function say(t){const e=$("#q");e.textContent=t;e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop")}
 function sayRandom(key,items){say(pick(key,items))}
 const mood=s=>$("#cat").dataset.s=s;
 function pickMood(r){return r.dng>=70||r.sar>=75?"shock":r.flr>=55?"embarrassed":r.sin>=60?"happy":r.cnf>=70?"tired":"idle"}
-function verdict(r){const top=["sar","sin","flr","mys","dng"].reduce((a,b)=>r[b]>r[a]?b:a);return[pick(ch+"verdict-"+top,chPool("V",V[top],top)),pick(ch+"gv",chPool("gen",GEN))]}
+function verdict(r){const top=r.top||["sar","sin","flr","mys","dng"].reduce((a,b)=>r[b]>r[a]?b:a);return[pick(ch+"verdict-"+top,chPool("V",V[top],top)),pick(ch+"gv",chPool("gen",GEN))]}
 
 function detail(d){return`Улики: скобочек — ${d.par}, эмодзи — ${d.emo}, многоточий — ${d.dots}, вопросов — ${d.q}, восклицаний — ${d.ex}, символов — ${d.n}.`}
 function show(e){
  cur=e;fill(e);const rs=$("#res");rs.hidden=false;rs.classList.remove("in");void rs.offsetWidth;rs.classList.add("in");
+ $("#replies").hidden=true;
  M.forEach(([k])=>{const b=$("#b-"+k);b.style.width="0";void b.offsetWidth;b.style.width=e.r[k]+"%";$("#v-"+k).textContent=e.r[k]+"%"});
  $("#vd").innerHTML=`${e.v[0]}<small>${e.v[1]}</small>`;
  $("#dt").textContent="";$("#dt").dataset.d=detail(e.r.d);
@@ -493,18 +537,20 @@ function show(e){
  react(e);
 }
 
+const setAnalysisLock=locked=>document.querySelectorAll("#go,.row button,.chs button,#hist button,.clr").forEach(b=>b.disabled=locked);
+
 function run(text,salt){
  if(busy)return;
  text=text.trim();
  if(!text){mood("shock");sayRandom("empty",["Пусто. Даже мне нечего расшифровывать","Тут пока пусто. Как в моей миске после завтрака","Я готов анализировать, но ты хотя бы что-нибудь вставь","Сообщение потерялось по дороге?"]);setTimeout(()=>mood("idle"),1800);$("#in").focus();return}
- busy=true;document.querySelectorAll("button").forEach(b=>b.disabled=true);
+ busy=true;setAnalysisLock(true);
  const ms=2200+Math.random()*800,L=$("#load"),pi=$("#pi");
  L.classList.add("on");mood("analysis");sayRandom(ch+"analysis",chPool("start",["Надеваю очки. Не мешай, человек","Так, включаю режим внимательного кота","Сейчас разберём эту человеческую загадку","Тихо-тихо, кот проводит исследование","Проверяю усы на чувствительность к сарказму"]));
  pi.style.transition="none";pi.style.width="0";void pi.offsetWidth;pi.style.transition=`width ${ms}ms linear`;pi.style.width="100%";
  let i=0;$("#lt").textContent=pick("step-start",STEPS);
  const iv=setInterval(()=>$("#lt").textContent=pick("step-"+i++,STEPS),ms/4.5);
  setTimeout(()=>{
-  clearInterval(iv);L.classList.remove("on");busy=false;document.querySelectorAll("button").forEach(b=>b.disabled=false);
+  clearInterval(iv);L.classList.remove("on");busy=false;setAnalysisLock(false);
   const r=analyze(text,salt);Object.assign(r,extra(text,salt,r));const e={t:text,r,v:verdict(r)};
   show(e);
   hist=[e,...hist].slice(0,5);sv(K,hist);renderHist();
@@ -524,25 +570,74 @@ function renderHist(){
 }
 
 function secret(){
+ prevFocus=document.activeElement;
  $("#ov").classList.add("on");$("#s2").classList.remove("on");mood("happy");
+ $("#cl").focus();
  setTimeout(()=>$("#s2").classList.add("on"),2200);
  for(let i=0;i<9;i++){const h=document.createElement("span");h.className="hr";h.textContent="❤";h.style.left=Math.random()*95+"vw";h.style.animationDelay=Math.random()*3+"s";h.style.color=Math.random()>.5?"#E8B8D1":"#B9A5FF";document.body.append(h);setTimeout(()=>h.remove(),9500)}
+}
+
+async function copyText(txt,btn,label){
+ try{await navigator.clipboard.writeText(txt)}catch{const a=document.createElement("textarea");a.value=txt;document.body.append(a);a.select();try{document.execCommand("copy")}catch{}a.remove()}
+ if(btn){btn.textContent="Скопировано ✓";setTimeout(()=>btn.textContent=label,1600)}
 }
 
 $("#go").onclick=()=>{$("#hint").textContent="";run($("#in").value,Math.random()*1e6|0)};
 $("#in").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))$("#go").click()});
 $("#in").addEventListener("input",e=>{$("#hint").textContent=((e.target.value.match(/\)/g)||[]).length>=3)?"Обнаружено подозрительно много скобочек":""});
 $("#re").onclick=()=>cur&&run(cur.t,Math.random()*1e6|0);
-$("#nu").onclick=()=>{if(!cur)return;mood("tired");sayRandom(ch+"confused",chPool("nu",["Мяу. Я тоже ничего не понял","Перечитай ещё раз, человек","Я старался. Честно. Но загадка победила","Предлагаю спросить у неё напрямую. Я пока полежу","Может, перечитаем после перекуса?"]));$("#dt").textContent=$("#dt").dataset.d};
-$("#ask").onclick=()=>{const s=rnd(["happy","tired","shock","embarrassed","idle"]);mood(s);sayRandom(ch+"advice",chPool("adv",ADV))};
-$("#cp").onclick=async()=>{
+$("#nu").onclick=()=>{
  if(!cur)return;
- const txt=`КСЮ SARCASM DETECTOR (MeowGPT)\nСообщение: «${cur.t}»\n`+M.map(([k,n])=>`${n}: ${cur.r[k]}%`).join("\n")+`\nВердикт: ${cur.v[0]}. ${cur.v[1]}\n(Это шутка, а не психологический анализ)`;
- try{await navigator.clipboard.writeText(txt)}catch{const a=document.createElement("textarea");a.value=txt;document.body.append(a);a.select();try{document.execCommand("copy")}catch{}a.remove()}
- const b=$("#cp");b.textContent="Скопировано ✓";setTimeout(()=>b.textContent="Копировать результат",1600);
+ mood("tired");
+ sayRandom(ch+"confused",chPool("nu",["Мяу. Я тоже ничего не понял","Перечитай ещё раз, человек","Я старался. Честно. Но загадка победила","Предлагаю спросить у неё напрямую. Я пока полежу","Может, перечитаем после перекуса?"]));
+ $("#dt").textContent=$("#dt").dataset.d;
 };
-$("#cl").onclick=()=>{$("#ov").classList.remove("on");mood("happy")};
-addEventListener("keydown",e=>{if(e.key==="Escape")$("#cl").click()});
+$("#ask").onclick=()=>{const s=rnd(["happy","tired","shock","embarrassed","idle"]);mood(s);sayRandom(ch+"advice",chPool("adv",ADV))};
+$("#rep").onclick=()=>{
+ if(!cur)return;
+ const box=$("#replies"),list=$("#rlist");
+ const top=cur.r.top||["sar","sin","flr","mys","dng"].reduce((a,b)=>cur.r[b]>cur.r[a]?b:a);
+ list.innerHTML="";
+ (REPLIES[top]||REPLIES.mys).forEach(txt=>{
+  const b=document.createElement("button");
+  const s1=document.createElement("span");s1.textContent="«"+txt+"»";
+  const s2=document.createElement("span");s2.textContent="Копировать";
+  b.append(s1,s2);
+  b.onclick=()=>copyText(txt,s2,"Копировать");
+  list.append(b);
+ });
+ box.hidden=!box.hidden;
+ if(!box.hidden){mood("happy");say("Выбирай осторожно — кот одобрил эти варианты 🐾")}
+};
+$("#cp").onclick=()=>{
+ if(!cur)return;
+ const txt=`КСЮ SARCASM DETECTOR (MeowGPT)
+Сообщение: «${cur.t}»
+`+M.map(([k,n])=>`${n}: ${cur.r[k]}%`).join("
+")+`
+Вердикт: ${cur.v[0]}. ${cur.v[1]}
+(Это шутка, а не психологический анализ)`;
+ copyText(txt,$("#cp"),"Копировать результат");
+};
+$("#clrHist").onclick=()=>{
+ if(busy)return;
+ hist=[];sv(K,hist);renderHist();
+ say("История очищена. Чистый лист, человек!");
+};
+$("#clrAll").onclick=()=>{
+ if(busy)return;
+ hist=[];count=0;ach={};st={h:0};cur=null;
+ [K,C,SK,AK,SX].forEach(k=>{try{localStorage.removeItem(k)}catch{}});
+ document.body.classList.remove("secret");
+ $("#res").hidden=true;
+ renderHist();renderAch();
+ mood("idle");say("Всё сброшено! Можем начинать расследование заново 🐾");
+};
+$("#cl").onclick=()=>{
+ $("#ov").classList.remove("on");mood("happy");
+ if(prevFocus&&prevFocus.focus)prevFocus.focus();
+};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#ov").classList.contains("on"))$("#cl").click()});
 
 if(ld(SK,0))document.body.classList.add("secret");
 $("#ft").textContent=pick("footer",QUIPS);
